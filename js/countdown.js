@@ -6,7 +6,7 @@
  */
 
 document.addEventListener("DOMContentLoaded", () => {
-  const configDate = window.WEDDING_CONFIG?.fecha?.fechaHoraISO || "2027-12-20T16:00:00";
+  const configDate = window.WEDDING_CONFIG?.fecha?.fechaHoraISO || "2026-11-24T15:00:00";
   const weddingDate = new Date(configDate);
 
   const daysEl = document.getElementById("days");
@@ -14,18 +14,23 @@ document.addEventListener("DOMContentLoaded", () => {
   const minutesEl = document.getElementById("minutes");
   const secondsEl = document.getElementById("seconds");
 
+  let timerInterval = null;
+
   function updateCountdown() {
     const now = new Date();
-    let diff = weddingDate.getTime() - now.getTime();
+    const diff = weddingDate.getTime() - now.getTime();
 
-    // Si la fecha ya pasó respecto al reloj del sistema, proyectar hacia adelante
-    // para mantener el efecto demostrativo en vivo de los números
+    // Si la fecha llegó al final o ya pasó, quedarse en 0 sin reiniciarse
     if (diff <= 0) {
-      const nextTarget = new Date(now.getFullYear(), 10, 22, 16, 0, 0);
-      if (nextTarget <= now) {
-        nextTarget.setFullYear(now.getFullYear() + 1);
+      if (daysEl) daysEl.textContent = "00";
+      if (hoursEl) hoursEl.textContent = "00";
+      if (minutesEl) minutesEl.textContent = "00";
+      if (secondsEl) secondsEl.textContent = "00";
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
       }
-      diff = nextTarget.getTime() - now.getTime();
+      return;
     }
 
     const days = Math.floor(diff / (1000 * 60 * 60 * 24));
@@ -42,7 +47,9 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   updateCountdown();
-  setInterval(updateCountdown, 1000);
+  if (weddingDate.getTime() - new Date().getTime() > 0) {
+    timerInterval = setInterval(updateCountdown, 1000);
+  }
 
   // Generación dinámica del enlace a Google Calendar
   const calendarBtn = document.getElementById("google-calendar-btn");
@@ -54,8 +61,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const location = encodeURIComponent(
       `${window.WEDDING_CONFIG.ceremonia.lugar}, ${window.WEDDING_CONFIG.ceremonia.direccion}`
     );
-    // 22 de Noviembre de 2025: 16:00 a 23:59 UTC
-    const dates = "20251122T220000Z/20251123T060000Z";
+    // 24 de Noviembre de 2026: 15:00 a 23:00
+    const dates = "20261124T190000Z/20261125T030000Z";
     calendarBtn.href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${dates}&details=${details}&location=${location}`;
   }
 });

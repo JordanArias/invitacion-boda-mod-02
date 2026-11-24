@@ -13,19 +13,19 @@ const WEDDING_CONFIG = {
     nombreNovio: "Daniel",
     tituloPareja: "Olivia & Daniel",
     monograma: "O&D",
-    fechaCorta: "22.11"
+    fechaCorta: "24.11"
   },
   fecha: {
-    diaSemana: "Sábado",
-    diaNumero: 20,
+    diaSemana: "Martes",
+    diaNumero: 24,
     mesNombre: "Noviembre",
-    mesNumero: 12,
-    anio: 2027,
+    mesNumero: 11,
+    anio: 2026,
     ciudadPais: "Valle Campestre, México",
-    fechaTexto: "22 de Noviembre de 2025",
+    fechaTexto: "24 de Noviembre de 2026",
     // Fecha y hora para la cuenta regresiva y Google Calendar
-    fechaHoraISO: "2027-12-20T16:00:00",
-    fechaFinISO: "2027-12-20T02:00:00"
+    fechaHoraISO: "2026-11-24T15:00:00",
+    fechaFinISO: "2026-11-24T23:00:00"
   },
   padresYPadrinos: {
     cita: "El amor no se mira con los ojos, sino con el alma... Con la bendición de Dios y el amor de nuestras familias.",
