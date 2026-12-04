@@ -24,8 +24,8 @@ const WEDDING_CONFIG = {
     ciudadPais: "Valle Campestre, México",
     fechaTexto: "24 de Noviembre de 2026",
     // Fecha y hora para la cuenta regresiva y Google Calendar
-    fechaHoraISO: "2026-11-24T15:00:00",
-    fechaFinISO: "2026-11-24T23:00:00"
+    fechaHoraISO: "2026-11-24T19:00:00",
+    fechaFinISO: "2026-11-24T23:59:00"
   },
   padresYPadrinos: {
     cita: "El amor no se mira con los ojos, sino con el alma... Con la bendición de Dios y el amor de nuestras familias.",

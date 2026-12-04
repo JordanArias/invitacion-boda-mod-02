@@ -6,7 +6,7 @@
  */
 
 document.addEventListener("DOMContentLoaded", () => {
-  const configDate = window.WEDDING_CONFIG?.fecha?.fechaHoraISO || "2026-11-24T15:00:00";
+  const configDate = window.WEDDING_CONFIG?.fecha?.fechaHoraISO || "2026-11-24T19:00:00";
   const weddingDate = new Date(configDate);
 
   const daysEl = document.getElementById("days");
@@ -61,8 +61,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const location = encodeURIComponent(
       `${window.WEDDING_CONFIG.ceremonia.lugar}, ${window.WEDDING_CONFIG.ceremonia.direccion}`
     );
-    // 24 de Noviembre de 2026: 15:00 a 23:00
-    const dates = "20261124T190000Z/20261125T030000Z";
+    // 24 de Noviembre de 2026: 19:00 a 23:59
+    const dates = "20261124T230000Z/20261125T035900Z";
     calendarBtn.href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${dates}&details=${details}&location=${location}`;
   }
 });
